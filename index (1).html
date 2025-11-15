@@ -3,72 +3,90 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Unblocked Hub</title>
+  <title>ROM Upload Emulator</title>
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
-    body { background: #0d0d0d; color: #fff; }
-    header { width: 100%; padding: 20px 30px; background: #111; position: sticky; top: 0; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #222; z-index: 1000; }
-    .logo { font-size: 1.5rem; font-weight: bold; color: #00d0ff; }
-    .search { width: 300px; }
-    .search input { width: 100%; padding: 10px; border-radius: 20px; border: none; outline: none; background: #222; color: #fff; }
-    section { padding: 40px; }
-    h2 { margin-bottom: 15px; font-size: 1.8rem; border-left: 4px solid #00d0ff; padding-left: 10px; }
-    .scroll-list { display: flex; overflow-x: auto; gap: 20px; padding-bottom: 10px; }
-    .item { min-width: 200px; height: 120px; background: #1a1a1a; border-radius: 12px; flex-shrink: 0; display: flex; justify-content: center; align-items: center; font-size: 1.2rem; border: 1px solid #222; transition: 0.2s ease; }
-    .item:hover { background: #222; transform: scale(1.05); cursor: pointer; }
-    footer { text-align: center; padding: 30px; background: #111; border-top: 1px solid #222; margin-top: 40px; }
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background-color: #121212;
+      color: #fff;
+      margin: 0;
+    }
+    .emulator {
+      border: 2px dashed #fff;
+      padding: 50px;
+      text-align: center;
+      border-radius: 15px;
+      width: 400px;
+      transition: background-color 0.3s;
+    }
+    .emulator.dragover {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+    input[type="file"] {
+      display: none;
+    }
+    label {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 10px 20px;
+      background-color: #1e1e1e;
+      border: 1px solid #fff;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .file-info {
+      margin-top: 20px;
+      word-break: break-word;
+    }
   </style>
 </head>
 <body>
-  <header>
-    <div class="logo">Unblocked Hub</div>
-    <div class="search"><input type="text" placeholder="Search games, movies, shows, music..."></div>
-  </header>
+  <div class="emulator" id="emulator">
+    <h2>Drag & Drop or Upload ROM</h2>
+    <p>Supported: .nes, .gb, .gba (example)</p>
+    <input type="file" id="fileInput" accept=".nes,.gb,.gba" />
+    <label for="fileInput">Select ROM</label>
+    <div class="file-info" id="fileInfo"></div>
+  </div>
 
-  <section>
-    <h2>Games</h2>
-    <div class="scroll-list">
-      <div class="item">Game 1</div>
-      <div class="item">Game 2</div>
-      <div class="item">Game 3</div>
-      <div class="item">Game 4</div>
-      <div class="item">Game 5</div>
-    </div>
-  </section>
+  <script>
+    const emulator = document.getElementById('emulator');
+    const fileInput = document.getElementById('fileInput');
+    const fileInfo = document.getElementById('fileInfo');
 
-  <section>
-    <h2>Movies</h2>
-    <div class="scroll-list">
-      <div class="item">Movie 1</div>
-      <div class="item">Movie 2</div>
-      <div class="item">Movie 3</div>
-      <div class="item">Movie 4</div>
-      <div class="item">Movie 5</div>
-    </div>
-  </section>
+    // Drag over effect
+    emulator.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      emulator.classList.add('dragover');
+    });
 
-  <section>
-    <h2>TV Shows</h2>
-    <div class="scroll-list">
-      <div class="item">Show 1</div>
-      <div class="item">Show 2</div>
-      <div class="item">Show 3</div>
-      <div class="item">Show 4</div>
-      <div class="item">Show 5</div>
-    </div>
-  </section>
+    emulator.addEventListener('dragleave', () => {
+      emulator.classList.remove('dragover');
+    });
 
-  <section>
-    <h2>Music</h2>
-    <div class="scroll-list">
-      <div class="item">Song 1</div>
-      <div class="item">Song 2</div>
-      <div class="item">Song 3</div>
-      <div class="item">Song 4</div>
-      <div class="item">Song 5</div>
-    </div>
-  </section>
+    // Handle drop
+    emulator.addEventListener('drop', (e) => {
+      e.preventDefault();
+      emulator.classList.remove('dragover');
+      const file = e.dataTransfer.files[0];
+      handleFile(file);
+    });
 
-  <footer>© 2025 Unblocked Hub — All rights reserved.</footer>
+    // Handle file input
+    fileInput.addEventListener('change', () => {
+      const file = fileInput.files[0];
+      handleFile(file);
+    });
+
+    function handleFile(file) {
+      if (!file) return;
+      fileInfo.textContent = `File selected: ${file.name} (${file.size} bytes)`;
+      // Here you can add code to actually load the ROM into an emulator
+    }
+  </script>
 </body>
 </html>
